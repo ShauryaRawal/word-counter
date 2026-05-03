@@ -1,0 +1,157 @@
+:root{
+    --heading-font: "Playfair Display", Georgia, serif;
+}
+
+html, body{
+    margin: 0;
+    padding: 0;
+    /* background: linear-gradient(45deg, rgb(255, 138, 138), rgb(255, 191, 138)); */
+    width: 100%;
+    height: 100%;
+}
+body{
+    /* font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; */
+    transition: 0.25s;
+    border-radius: 15px;
+    align-self: center;
+    align-items: center;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.main{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.top{
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: center;
+}
+.heading h1{
+    width: 100%;
+    line-height: 1.1;
+    font-weight: 500;
+    font-size: 3.75rem;
+    margin-bottom: 10px;
+    letter-spacing: -.02em;
+    text-align: center;
+    align-items: center;
+    font-family: var(--heading-font);
+}
+.heading p{
+    color: #5c5b57;
+    margin: 0;
+    font-weight: 300;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.app{
+    width: 55%;
+    margin-top: 50px;
+    align-self: center;
+    box-shadow: 0 8px 20px 5px #1a191824;
+    border-radius: 18px;
+    padding: 10px;
+}
+
+
+.card {
+    border-radius: 10px;
+    width: 45%;
+    height: 60px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background: oldlace;
+    gap: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 5px;
+}
+.card .count{
+    font-size: 1.4rem;
+    font-weight: bolder;
+}
+
+.green{
+    background-color: #dbfce7;
+    color: #028238;
+}
+.red{
+    background-color: #fee4e6;
+    color: #c70237;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+}
+.textarea{
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    margin: 10px 0 25px 0;
+}
+textarea {
+    width: 95%;
+    height: 100%;
+    align-self: center;
+    padding: 7px;
+    font-size: 18px;
+    margin-top: 10px;
+    border-radius: 16px;
+    resize: none;
+    border: 1px solid #ccc;
+}
+textarea:focus {
+    outline: 2px solid #ccc;
+}
+.bottom{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.actionsbtn{
+    width: 95%;
+    margin-bottom: 20px;
+}
+.actionsbtn button{
+    width: 150px;
+    height: 40px;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 20px;
+    outline: none;
+    border: 0px solid #ccc;
+    color: #fff;
+    transition: 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content:space-around;
+}
+.actionsbtn .copy{
+    float: right;
+    background-color: #dbfce7;
+    color: #028238;
+}
+.actionsbtn .download{
+    float: left;
+    background-color: #fee4e6;
+    color: #c70237;
+}
+.copy:hover{
+    background-color: #028238;
+    color: #dbfce7;
+}
+.download:hover{
+    background-color: #c70237;
+    color: #fee4e6;
+}
