@@ -1,29 +1,119 @@
 :root{
     --heading-font: "Playfair Display", Georgia, serif;
+    --body-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --page-bg: #f6f5f3;
+    --surface: #ffffff;
+    --surface-strong: #f7f6f1;
+    --text: #1f1d1b;
+    --muted: #5c5b57;
+    --border: #d3d2ce;
+    --shadow: 0 8px 20px 5px rgba(26, 25, 24, 0.14);
+    --card-bg: #fff6e8;
+    --accent-success: #028238;
+    --accent-success-surface: #dbfce7;
+    --accent-danger: #c70237;
+    --accent-danger-surface: #fee4e6;
+    --button-text: #ffffff;
+    --focus: #ccc;
+    --transition: 0.25s;
+}
+@media (prefers-color-scheme: dark) {
+    :root{
+        --page-bg: #0f1214;
+        --surface: #161b1f;
+        --surface-strong: #1f2428;
+        --text: #eceef0;
+        --muted: #a6abb2;
+        --border: #2c333a;
+        --shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        --card-bg: #1f262b;
+        --accent-success: #7ddf9d;
+        --accent-success-surface: #153a22;
+        --accent-danger: #ff8aa0;
+        --accent-danger-surface: #3d151f;
+        --focus: #3d4b57;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition: none;
+    }
+}
+
+
+
+html[data-theme="dark"] {
+    --page-bg: #0f1214;
+    --surface: #161b1f;
+    --surface-strong: #1f2428;
+    --text: #eceef0;
+    --muted: #a6abb2;
+    --border: #2c333a;
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    --card-bg: #1f262b;
+    --accent-success: #7ddf9d;
+    --accent-success-surface: #153a22;
+    --accent-danger: #ff8aa0;
+    --accent-danger-surface: #3d151f;
+    --focus: #3d4b57;
+} html[data-theme="light"] {
+    --page-bg: #f6f5f3;
+    --surface: #ffffff;
+    --surface-strong: #f7f6f1;
+    --text: #1f1d1b;
+    --muted: #5c5b57;
+    --border: #d3d2ce;
+    --shadow: 0 8px 20px 5px rgba(26, 25, 24, 0.14);
+    --card-bg: #fff6e8;
+    --accent-success: #028238;
+    --accent-success-surface: #dbfce7;
+    --accent-danger: #c70237;
+    --accent-danger-surface: #fee4e6;
+    --button-text: #ffffff;
+    --focus: #ccc;
+}
+
+*{
+    -webkit-tap-highlight-color: transparent;
 }
 
 html, body{
     margin: 0;
     padding: 0;
-    /* background: linear-gradient(45deg, rgb(255, 138, 138), rgb(255, 191, 138)); */
     width: 100%;
-    height: 100%;
+    height: 100% ;
+    color-scheme: light dark;
 }
 body{
-    /* font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; */
-    transition: 0.25s;
+    background: var(--page-bg);
+    transition: var(--transition);
     border-radius: 15px;
     align-self: center;
     align-items: center;
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--body-font);
+    color: var(--text);
 }
 
 .main{
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
+    position: relative;
     display: flex;
     flex-direction: column;
 }
+.main::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(99, 99, 99, 0.18) 1.2px, transparent 1.2px);
+    background-size: 15px 15px;
+    opacity: 0.45;
+}
+
 .top{
     width: 100%;
     margin-top: 20px;
@@ -31,43 +121,69 @@ body{
     flex-wrap: wrap;
     align-items: end;
     justify-content: center;
+    gap: 16px;
 }
 .heading h1{
     width: 100%;
     line-height: 1.1;
     font-weight: 500;
-    font-size: 3.75rem;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
     margin-bottom: 10px;
     letter-spacing: -.02em;
     text-align: center;
     align-items: center;
     font-family: var(--heading-font);
+    color: var(--text);
 }
 .heading p{
-    color: #5c5b57;
+    color: var(--muted);
     margin: 0;
     font-weight: 300;
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 2vw, 1.25rem);
     text-align: center;
 }
 
-.app{
-    width: 55%;
-    margin-top: 50px;
-    align-self: center;
-    box-shadow: 0 8px 20px 5px #1a191824;
-    border-radius: 18px;
-    padding: 10px;
+/* Theme toggle btn */
+.theme-toggle{
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 30;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-strong);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    cursor: pointer;
+}
+.theme-toggle .material-symbols-outlined{
+    font-size: 20px;
+    line-height: 1;
 }
 
 
+.app{
+    width: min(85%, 720px);
+    margin: 50px auto 30px;
+    box-shadow: var(--shadow);
+    border-radius: 18px;
+    padding: 18px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+}
+
 .card {
     border-radius: 10px;
-    width: 45%;
+    flex: 1 1 220px;
+    min-width: 220px;
     height: 60px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    background: oldlace;
+    margin: 10px;
+    background: var(--card-bg);
     gap: 2px;
     display: flex;
     align-items: center;
@@ -81,38 +197,44 @@ body{
 }
 
 .green{
-    background-color: #dbfce7;
-    color: #028238;
+    background-color: var(--accent-success-surface);
+    color: var(--accent-success);
 }
 .red{
-    background-color: #fee4e6;
-    color: #c70237;
+    background-color: var(--accent-danger-surface);
+    color: var(--accent-danger);
 }
 
 .stats {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 -10px;
 }
 .textarea{
     width: 100%;
-    height: 300px;
+    max-width: 100%;
+    height: auto;
     display: flex;
     justify-content: center;
     margin: 10px 0 25px 0;
 }
 textarea {
-    width: 95%;
-    height: 100%;
+    width: 100%;
+    height: min(380px, 45vh);
     align-self: center;
-    padding: 7px;
+    padding: 12px;
     font-size: 18px;
     margin-top: 10px;
     border-radius: 16px;
-    resize: none;
-    border: 1px solid #ccc;
+    resize: vertical;
+    border: 1px solid var(--border);
+    background: var(--surface-strong);
+    color: var(--text);
 }
 textarea:focus {
-    outline: 2px solid #ccc;
+    outline: 2px solid var(--focus);
 }
 .bottom{
     width: 100%;
@@ -120,38 +242,81 @@ textarea:focus {
     justify-content: center;
 }
 .actionsbtn{
-    width: 95%;
+    width: 100%;
     margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 12px;
+    justify-items: stretch;
 }
 .actionsbtn button{
-    width: 150px;
-    height: 40px;
+    width: 100%;
+    height: 44px;
     cursor: pointer;
     border-radius: 10px;
-    font-size: 20px;
+    font-size: 18px;
     outline: none;
-    border: 0px solid #ccc;
-    color: #fff;
-    transition: 0.25s;
+    border: 0px solid transparent;
+    color: var(--button-text);
+    transition: var(--transition);
     display: flex;
     align-items: center;
-    justify-content:space-around;
+    justify-content: center;
+}
+.actionsbtn span{
+    margin: 0 5px;
 }
 .actionsbtn .copy{
-    float: right;
-    background-color: #dbfce7;
-    color: #028238;
+    background-color: var(--accent-success-surface);
+    color: var(--accent-success);
 }
 .actionsbtn .download{
-    float: left;
-    background-color: #fee4e6;
-    color: #c70237;
+    background-color: var(--accent-danger-surface);
+    color: var(--accent-danger);
 }
 .copy:hover{
-    background-color: #028238;
-    color: #dbfce7;
+    background-color: var(--accent-success);
+    color: var(--accent-success-surface);
 }
 .download:hover{
-    background-color: #c70237;
-    color: #fee4e6;
+    background-color: var(--accent-danger);
+    color: var(--accent-danger-surface);
+}
+
+
+
+@media (max-width: 650px) {
+    .app{
+        padding: 16px;
+    }
+    .stats {
+        gap: 10px;
+        margin: 0;
+    }
+    .card {
+        width: 100%;
+        min-width: auto;
+    }
+    textarea {
+        height: min(280px, 40vh);
+    }
+    .actionsbtn{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .heading h1 {
+        font-size: 2.4rem;
+    }
+    .heading p {
+        font-size: 1rem;
+    }
+    .app {
+        margin-top: 30px;
+        border-radius: 14px;
+    }
+    textarea {
+        padding: 10px;
+    }
 }
